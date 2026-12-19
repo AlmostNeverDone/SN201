@@ -96,34 +96,34 @@ Oracle VirtualBox 上的 Kali Linux 虛擬機
 
 <p align="center">
 <b>Task 1: Install SpamAssassin and Check the Version<br/> (安裝 SpamAssassin 並確認版本)</b><br/>
-<img src="https://i.imgur.com/TASK1.jpeg" height="80%" width="80%" alt="Install SpamAssassin and Check the Version"/>
+<img src="https://i.imgur.com/N1I0xgA.jpeg" height="80%" width="80%" alt="Install SpamAssassin and Check the Version"/>
 <br />
 * Installed SpamAssassin 4.0.3-rc4 and started the spamd service, which spamc needs in order to score messages.<br/>
 安裝 SpamAssassin 並啟動 spamd 服務，spamc 必須透過此服務才能為郵件評分<br/>
 <br />
 <br />
 <b>Task 2: Configure Sender Welcomelist and Blocklist Rules<br/> (設定寄件者放行與封鎖規則)</b><br/>
-<img src="https://i.imgur.com/TASK2.jpeg" height="80%" width="80%" alt="Configure Sender Welcomelist and Blocklist Rules"/>
+<img src="https://i.imgur.com/V9F7ued.jpeg" height="80%" width="80%" alt="Configure Sender Welcomelist and Blocklist Rules"/>
 <br />
-* Added a welcomelist rule for good@unisq.edu.au and a blocklist rule for bad@unisq.edu.au to local.cf, and the lint check returned 0.<br/>
+* Added a welcomelist rule for good@unisq.edu.au and a blocklist rule for<br/> bad@unisq.edu.au to local.cf, and the lint check returned 0.<br/>
 在 local.cf 加入放行與封鎖規則，語法檢查回傳 0<br/>
 <br />
-* Since version 4.0, the whitelist and blacklist directives have been renamed to welcomelist and blocklist. The qw() warning comes from a Perl library used by SpamAssassin, not from this configuration.<br/>
-自 4.0 版起，whitelist 與 blacklist 指令已更名為 welcomelist 與 blocklist；畫面中的 qw() 警告來自 SpamAssassin 使用的 Perl 函式庫，與本次設定無關<br/>
+* Since version 4.0, the whitelist and blacklist directives have been renamed to welcomelist and blocklist. <br/>The qw() warning comes from a Perl library used by SpamAssassin, not from this configuration.<br/>
+自 4.0 版起，whitelist 與 blacklist 指令已更名為 welcomelist 與 blocklist；<br/>畫面中的 qw() 警告來自 SpamAssassin 使用的 Perl 函式庫，與本次設定無關<br/>
 <br />
 <br />
 <b>Task 3-1: Test a Blocklisted Sender with spamc<br/> (以 spamc 測試封鎖名單寄件者)</b><br/>
-<img src="https://i.imgur.com/TASK31.jpeg" height="80%" width="80%" alt="Test a Blocklisted Sender with spamc"/>
+<img src="https://i.imgur.com/KCdoGVH.jpeg" height="80%" width="80%" alt="Test a Blocklisted Sender with spamc"/>
 <br />
-* The message from the blocklisted sender scored 100.0 against a threshold of 5.0, and USER_IN_BLOCKLIST alone decided the verdict.<br/>
+* The message from the blocklisted sender scored 100.0 against a threshold of 5.0,<br/> and USER_IN_BLOCKLIST alone decided the verdict.<br/>
 封鎖名單寄件者的郵件得到 100.0 分，門檻為 5.0，判定完全由 USER_IN_BLOCKLIST 決定<br/>
 <br />
-* NO_RECEIVED and NO_RELAYS added 0 points. They appeared because the message was passed directly to spamc and never relayed over SMTP.<br/>
+* NO_RECEIVED and NO_RELAYS added 0 points. They appeared because the message <br/>was passed directly to spamc and never relayed over SMTP.<br/>
 NO_RECEIVED 與 NO_RELAYS 為 0 分的資訊性規則，原因是郵件直接交給 spamc，未經 SMTP 轉送<br/>
 <br />
 <br />
 <b>Task 3-2: Test a Welcomelisted Sender with spamc<br/> (以 spamc 測試放行名單寄件者)</b><br/>
-<img src="https://i.imgur.com/TASK32.jpeg" height="80%" width="80%" alt="Test a Welcomelisted Sender with spamc"/>
+<img src="https://i.imgur.com/HVjNGcF.jpeg" height="80%" width="80%" alt="Test a Welcomelisted Sender with spamc"/>
 <br />
 * The message from the welcomelisted sender scored -100.0, and X-Spam-Status reported it as not spam.<br/>
 放行名單寄件者的郵件得到 -100.0 分，X-Spam-Status 判定為非垃圾郵件<br/>

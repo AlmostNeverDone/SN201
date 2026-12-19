@@ -160,9 +160,9 @@ A sender list decides on the From address alone, and its score outweighs everyth
 
 寄件者名單只依據 From 地址做決定，而且分數壓過其他所有規則。每條名單規則都讓分數變動 100 分，而判定門檻只有 5.0，任何內容規則都無法改變結果。SpamAssassin 官方文件也提醒，welcomelist_from 會盲目信任一個經常被垃圾郵件與釣魚寄件者偽造的標頭。一旦攻擊者偽冒放行名單中的地址 ([MITRE ATT&CK T1684.002](https://attack.mitre.org/techniques/T1684/002/))，無論郵件內容為何都會被放行。
 
-The safer option is welcomelist_auth, which first verifies through SPF or DKIM that the message was sent by an authorised sender for that address. This only works when those checks are active, which this offline lab did not exercise. Testing a spoofed welcomelisted sender against real phishing content is therefore left to the follow-up project.
+The safer option is welcomelist_auth, which first verifies through SPF or DKIM that the message was sent by an authorised sender for that address. This only works when those checks can run, and the hand-written test messages carried no relay path or DKIM signature for them to verify. Testing a spoofed welcomelisted sender against real phishing content is therefore left to the follow-up project.
 
-較安全的做法是 welcomelist_auth：它會先透過 SPF 或 DKIM 驗證郵件確實由該地址的授權寄件者送出，才予以放行。但這需要相關檢查實際運作，而本次離線實驗並未涵蓋。因此，以偽冒的放行名單寄件者搭配真實釣魚內容的測試，留待後續專題進行。
+較安全的做法是 welcomelist_auth：它會先透過 SPF 或 DKIM 驗證郵件確實由該地址的授權寄件者送出，才予以放行。但這需要相關檢查能夠執行，而本次手寫的測試郵件沒有轉送路徑，也沒有 DKIM 簽章可供驗證。因此，以偽冒的放行名單寄件者搭配真實釣魚內容的測試，留待後續專題進行。
 
 Blocklisting by address has the opposite weakness. An attacker can simply send from a new address, while a wrong entry can silently stop a legitimate partner's mail. List changes affect delivery as much as any access rule, so they should be recorded, owned and reviewed rather than added ad hoc.
 
